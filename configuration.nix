@@ -4,10 +4,6 @@
   imports = [
     ./hardware-configuration.nix
   ];
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
 
   boot = {
     loader = {
@@ -27,6 +23,7 @@
   networking = {
     hostName = "nixos";
     networkmanager.enable = true;
+    modemmanager.enable = false;
   };
 
   time.timeZone = "Europe/Moscow";
@@ -50,9 +47,10 @@
 
   services.xserver.xkb.layout = "us";
 
-
   users.users."kenzyss" = {
     isNormalUser = true;
+    shell = pkgs.fish;
+
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -66,6 +64,7 @@
 	autologinUser = "kenzyss";
   	autologinOnce = true;
   };
+  programs.ssh.startAgent = true;
 
   programs.bash.loginShellInit = ''
   	if [[ $- == *i* ]] &&
@@ -75,5 +74,15 @@
     		exec start-umbriel
   	fi
   '';
+
+  programs.fish.loginShellInit = ''
+  	if status is-interactive
+    		and test (tty) = /dev/tty1
+    		and test -z "$WAYLAND_DISPLAY"
+    		and test -z "$DISPLAY"
+      		exec start-umbriel
+  	end
+  '';
+
     system.stateVersion = "26.11";
 }

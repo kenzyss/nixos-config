@@ -36,7 +36,7 @@
   environment.systemPackages = [
     (pkgs.writeShellScriptBin "nupd" ''
       sudo nix flake update --flake /etc/nixos "$@" &&
-        nh os switch /etc/nixos -H default --diff full --ask
+        nh os switch /etc/nixos --diff full --ask
     '')
   ];
 }
