@@ -12,14 +12,14 @@
     neovim = {
       enable = true;
       defaultEditor = true;
-  };
+    };
 
     fish.enable = true;
 
-  throne = {
+    throne = {
       enable = true;
       tunMode.enable = true;
-  };
+    };
 
     nano.enable = false;
   };
@@ -41,7 +41,7 @@
     man.enable = true;
   };
 
-  environment.defaultPackages = [];
+  environment.defaultPackages = [ ];
 
   environment.systemPackages = with pkgs; [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default

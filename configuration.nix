@@ -29,7 +29,6 @@
 
   time.timeZone = "Europe/Moscow";
 
-
   i18n = {
     defaultLocale = "en_US.UTF-8";
 
@@ -62,28 +61,28 @@
   nixpkgs.config.allowUnfree = true;
 
   services.getty = {
-	autologinUser = "kenzyss";
-  	autologinOnce = true;
+    autologinUser = "kenzyss";
+    autologinOnce = true;
   };
   programs.ssh.startAgent = true;
 
   programs.bash.loginShellInit = ''
-  	if [[ $- == *i* ]] &&
-     		[[ "$(tty)" == "/dev/tty1" ]] &&
-     		[[ -z "$WAYLAND_DISPLAY" ]] &&
-     		[[ -z "$DISPLAY" ]]; then
-    		exec start-umbriel
-  	fi
+    	if [[ $- == *i* ]] &&
+       		[[ "$(tty)" == "/dev/tty1" ]] &&
+       		[[ -z "$WAYLAND_DISPLAY" ]] &&
+       		[[ -z "$DISPLAY" ]]; then
+      		exec start-umbriel
+    	fi
   '';
 
   programs.fish.loginShellInit = ''
-  	if status is-interactive
-    		and test (tty) = /dev/tty1
-    		and test -z "$WAYLAND_DISPLAY"
-    		and test -z "$DISPLAY"
-      		exec start-umbriel
-  	end
+    	if status is-interactive
+      		and test (tty) = /dev/tty1
+      		and test -z "$WAYLAND_DISPLAY"
+      		and test -z "$DISPLAY"
+        		exec start-umbriel
+    	end
   '';
 
-    system.stateVersion = "26.11";
+  system.stateVersion = "26.11";
 }
