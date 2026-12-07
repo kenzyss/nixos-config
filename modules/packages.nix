@@ -1,18 +1,25 @@
 { pkgs, inputs, ... }:
 
 {
+  system.tools = {
+    nixos-build-vms.enable = false;
+    nixos-install.enable = false;
+    nixos-enter.enable = false;
+    nixos-generate-config.enable = false;
+  };
+
   programs = {
     neovim = {
       enable = true;
       defaultEditor = true;
-    };
+  };
 
     fish.enable = true;
 
-    throne = {
+  throne = {
       enable = true;
       tunMode.enable = true;
-    };
+  };
 
     nano.enable = false;
   };
@@ -20,6 +27,10 @@
   services = {
     flatpak.enable = false;
     speechd.enable = false;
+    printing.enable = false;
+    avahi.enable = false;
+    geoclue2.enable = false;
+    samba.enable = false;
   };
 
   documentation = {

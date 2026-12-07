@@ -6,6 +6,7 @@
   ];
 
   boot = {
+    bcache.enable = false;
     loader = {
       systemd-boot = {
         enable = true;
