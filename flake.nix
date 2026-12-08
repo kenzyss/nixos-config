@@ -1,8 +1,6 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -12,8 +10,6 @@
   outputs =
     inputs@{
       nixpkgs,
-      umbriel,
-      noctalia,
       ...
     }:
     {
@@ -24,9 +20,6 @@
 
         modules = [
           ./configuration.nix
-
-          umbriel.nixosModules.default
-          noctalia.nixosModules.default
 
           ./modules/desktop.nix
           ./modules/packages.nix
