@@ -27,6 +27,7 @@
           ./modules/nix.nix
 
           ./modules/networking/dns.nix
+          ./modules/networking/firewall.nix
         ];
       };
     };

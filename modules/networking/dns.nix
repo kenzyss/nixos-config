@@ -1,17 +1,6 @@
 {
   networking = {
-    networkmanager = {
-      dns = "none";
-    };
-
-    useDHCP = false;
-    dhcpcd.enable = false;
-
-    nameservers = [
-      "127.0.0.1"
-      "::1"
-    ];
-
+    networkmanager.dns = "none";
     resolvconf.useLocalResolver = true;
   };
 
@@ -62,10 +51,6 @@
 
       cache = true;
       cache_size = 4096;
-      cache_min_ttl = 60;
-      cache_max_ttl = 86400;
-      cache_neg_min_ttl = 60;
-      cache_neg_max_ttl = 600;
 
       log_level = 2;
       use_syslog = true;
