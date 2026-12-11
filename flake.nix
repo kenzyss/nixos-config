@@ -25,6 +25,8 @@
           ./modules/packages.nix
           ./modules/fonts.nix
           ./modules/nix.nix
+
+          ./modules/networking/dns.nix
         ];
       };
     };

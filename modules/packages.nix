@@ -34,11 +34,11 @@
   };
 
   documentation = {
-    enable = true;
+    enable = false;
     nixos.enable = false;
     doc.enable = false;
     info.enable = false;
-    man.enable = true;
+    man.enable = false;
   };
 
   environment.defaultPackages = [ ];
@@ -48,7 +48,6 @@
 
     kitty
     keepassxc
-    ayugram-desktop
     obs-studio
 
     fastfetch
