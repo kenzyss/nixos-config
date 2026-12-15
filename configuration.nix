@@ -11,6 +11,7 @@
       systemd-boot = {
         enable = true;
         configurationLimit = 10;
+        bootCounting.enable = true;
       };
 
       efi.canTouchEfiVariables = true;
@@ -24,7 +25,6 @@
   networking = {
     hostName = "nixos";
     networkmanager.enable = true;
-    modemmanager.enable = false;
   };
 
   time.timeZone = "Europe/Moscow";
@@ -45,7 +45,11 @@
     };
   };
 
-  services.xserver.xkb.layout = "us";
+  services.xserver.xkb = {
+     layout = "us,ru";
+     options = "grp:alt_shift_toggle";
+   };
+   console.useXkbConfig = true;
 
   users.users."kenzyss" = {
     isNormalUser = true;
@@ -55,7 +59,6 @@
       "networkmanager"
       "wheel"
     ];
-    packages = with pkgs; [ ];
   };
 
   nixpkgs.config.allowUnfree = true;
