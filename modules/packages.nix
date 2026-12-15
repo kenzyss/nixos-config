@@ -58,8 +58,10 @@
     yazi
     btop
 
+    wl-clipboard
+
     git
-    codex
+    pi-coding-agent
 
     capitaine-cursors
   ];
