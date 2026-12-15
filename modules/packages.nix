@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
 
 {
   system.tools = {
@@ -8,7 +8,25 @@
     nixos-generate-config.enable = false;
   };
 
+  users.groups.throne.members = [ "kenzyss" ];
+  security.wrappers.ThroneCore = {
+     group = lib.mkForce "throne";
+     permissions = "u=rx,g=x,o=";
+  };
+
   programs = {
+    git.enable = true;
+    obs-studio.enable = true;
+
+    yazi = {
+     enable = true;
+
+     package = lib.makeOverridable (args: pkgs.yazi.override (args // {
+       settings = lib.filterAttrs (_: section: section != { }) (args.settings or { });
+     })) { };
+    };
+
+    zoxide.enable = true;
     neovim = {
       enable = true;
       defaultEditor = true;
@@ -25,12 +43,7 @@
   };
 
   services = {
-    flatpak.enable = false;
     speechd.enable = false;
-    printing.enable = false;
-    avahi.enable = false;
-    geoclue2.enable = false;
-    samba.enable = false;
   };
 
   documentation = {
@@ -38,7 +51,10 @@
     nixos.enable = false;
     doc.enable = false;
     info.enable = false;
-    man.enable = false;
+    man = {
+       enable = false;
+       cache.enable = false;
+     };
   };
 
   environment.defaultPackages = [ ];
@@ -48,19 +64,15 @@
 
     kitty
     keepassxc
-    obs-studio
 
     fastfetch
     eza
     fd
     ripgrep
-    zoxide
-    yazi
     btop
 
     wl-clipboard
 
-    git
     pi-coding-agent
 
     capitaine-cursors

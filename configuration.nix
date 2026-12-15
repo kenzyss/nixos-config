@@ -5,6 +5,8 @@
     ./hardware-configuration.nix
   ];
 
+  boot.initrd.luks.devices."luks-43bebd8b-41d5-4db7-95af-d5b8b2ea11e2".allowDiscards = true;
+
   boot = {
     bcache.enable = false;
     loader = {
@@ -25,6 +27,7 @@
   networking = {
     hostName = "nixos";
     networkmanager.enable = true;
+    modemmanager.enable = false;
   };
 
   time.timeZone = "Europe/Moscow";

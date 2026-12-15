@@ -4,8 +4,6 @@
     resolvconf.useLocalResolver = true;
   };
 
-  services.resolved.enable = false;
-
   services.dnscrypt-proxy = {
     enable = true;
     upstreamDefaults = false;
