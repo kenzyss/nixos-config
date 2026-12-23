@@ -28,6 +28,7 @@
     hostName = "nixos";
     networkmanager.enable = true;
     modemmanager.enable = false;
+    proxy.default = "http://127.0.0.1:35079";
   };
 
   time.timeZone = "Europe/Moscow";
